@@ -21,6 +21,7 @@ RELEASE_CHECKLIST_OMEGA.md
 
 # Internal planning / handoff docs (private; not part of the public release)
 dev-docs/
+HANDOFF.md
 
 # Operator-published goldens. Only the example/ subdirectory is shipped
 # in OSS; real golden manifests live in their operator's deploy repo.
@@ -33,10 +34,7 @@ apps/controller/goldens/*/
 # (e.g. Caddyfile.prod, Caddyfile.staging) into the tree at deploy time so
 # the apps/chat-frontend/Dockerfile can COPY it into the image. The
 # canonical home for these is the operator's deploy repo.
-apps/chat-frontend/Caddyfile.local*
-apps/chat-frontend/Caddyfile.prod*
-apps/chat-frontend/Caddyfile.staging*
-apps/chat-frontend/Caddyfile.52launch
+apps/chat-frontend/Caddyfile.*
 
 # Local Hermes agent scratch (plans, transcripts)
 .hermes/
