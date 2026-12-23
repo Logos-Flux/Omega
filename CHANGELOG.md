@@ -5,6 +5,40 @@ All notable changes to Omega are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.1] - 2026-12-23
+
+Dependency and security-maintenance release. No new features, no changes
+to Omega's own application code, no migrations, and no new environment
+variables. Operators: rebuild your images from this tag to pick up the
+patched Bun runtime.
+
+### Security
+
+- **Bun runtime floor raised to a patched release.** All Docker base
+  images are pinned to `oven/bun:1.4.5` (previously the floating
+  `oven/bun:1` tag), and every app's `engines.bun` is now `>=1.4.4`
+  (previously `>=1.0.0`). Bun 1.4.4 carries an upstream security fix;
+  builds from v0.7.0 could resolve an older runtime.
+
+### Changed
+
+- **Hono 4.13 → 5.0** (chat-api, controller, rag-api) and
+  `@hono/node-server` 2.1.13. Major version; no source changes were
+  needed in Omega.
+- **AI SDK refresh:** `ai` 7.0 → 7.1, `@ai-sdk/perplexity` 4 → 5 (major),
+  `@ai-sdk/anthropic` 4.0.119, `@ai-sdk/google` 4.0.138,
+  `@ai-sdk/deepseek` 3.0.97.
+- **`googleapis` 174 → 190** (Drive tools and OAuth flows).
+- Routine bumps: react / react-dom 19.3.1, `pg` 8.23.1, `jose` 6.2.18,
+  zod 4.6.7, `@assistant-ui/react-markdown` 0.14.26, `@tailwindcss/vite`
+  4.3.5, `@fontsource/space-grotesk` 5.3.1, happy-dom 21 (dev only).
+
+### Removed
+
+- Unused `@ai-sdk/react` dropped from chat-frontend again. It was removed
+  in 0.7.0 and re-added by an automated dependency-group bump; nothing
+  imports it.
+
 ## [0.7.0] - 2026-09-26
 
 Security hardening, framework/capability sync, AI SDK v7 migration, and
