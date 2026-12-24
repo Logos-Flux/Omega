@@ -16,7 +16,10 @@
 Open-source agent chat stack: streaming chat API, assistant-ui frontend, sandbox
 compute orchestrator, **pi-harness** agent runtime, and a RAG service. Apache-2.0.
 
-> **Status:** Apache-2.0, single-maintainer. PRs welcome; support is best-effort.
+> **Status:** Apache-2.0. Maintained by [Voltage Labs](https://voltagelabs.net),
+> with updates and support planned for 2027. PRs welcome; community support
+> through GitHub is best-effort. Voltage Labs also
+> [implements Omega for companies](https://voltagelabs.net/contact).
 
 ```
 ┌──────────────┐  /api/*           ┌──────────────┐
@@ -107,30 +110,43 @@ deploy/
 └── fly.md                  Multi-app Fly deploy (Sprites or external Docker)
 ```
 
-## Auth (out of scope)
+## Auth
 
-Omega doesn't ship app-level auth. Operators wrap the deployment with their
-own — common picks:
+Omega has no login screen of its own. Put your own access control in front of
+the deployment, then choose one of two session modes.
+
+| Mode | When | Configuration |
+|---|---|---|
+| Single-user (default) | One person, or a group that can share one identity | None. Every request maps to `DEFAULT_USER_EMAIL` |
+| Cloudflare Access | Multiple users | Set `CF_ACCESS_TEAM_DOMAIN` and `CF_ACCESS_AUD` on both `chat-api` and the controller |
+
+**Single-user mode** trusts anyone who can reach it, and everyone shares the
+same threads and agent. Common ways to restrict access:
 
 - **oauth2-proxy** in front of Caddy
 - **Caddy basic auth** for a quick passcode
 - **Tailscale serve** to expose only to your tailnet
-- **Cloudflare Access** with a self-hosted Access application
 
-The middleware files (`apps/chat-api/src/middleware/session.ts`,
-`apps/controller/src/middleware/session.ts`) ship as single-user stubs that
-upsert a `chat.users` row keyed on `DEFAULT_USER_EMAIL`. Replace those with
-your own auth verifier when you need multi-user.
+**Cloudflare Access mode** verifies the Access JWT on each request and gives
+each verified user their own `chat.users` row. Requests without a valid token
+get a 401. Set both variables: with only one, requests fail with an error
+rather than falling back to single-user mode. The bundled `docker-compose.yml`
+does not pass these variables through, so add them to the `environment` of the
+`chat-api` and `controller` services.
+
+To use a different identity provider for multiple users, replace the verifier in
+`apps/chat-api/src/middleware/session.ts` and
+`apps/controller/src/middleware/session.ts`.
 
 ## Threat model (the short version)
 
 A few trust assumptions worth knowing before you point Omega at the public
 internet:
 
-- **The operator brings the edge auth.** The OSS build has no app-level
-  authentication; anyone who can reach `chat-api` or the controller can use
-  them. Front the deployment with one of the options listed in
-  [Auth](#auth-out-of-scope) above.
+- **The operator brings the edge auth.** In the default single-user mode,
+  anyone who can reach `chat-api` or the controller can use them. Restrict
+  access with one of the options listed in [Auth](#auth) above, or configure
+  Cloudflare Access.
 - **The controller has the host's keys.** In the Docker provider, the
   controller mounts `/var/run/docker.sock`, which is effectively root on the
   host. Treat the controller process accordingly: don't expose it directly,

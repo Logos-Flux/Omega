@@ -46,7 +46,7 @@ The OSS code in this repository, including:
 ## Out of scope
 
 Omega ships with a documented "operator brings their own edge auth" model
-(see [README → Auth](./README.md#auth-out-of-scope)). The following are
+(see [README → Auth](./README.md#auth)). The following are
 **not** in scope for this repo's security process:
 
 - Misconfiguration of operator-deployed reverse proxies, oauth2-proxy,
