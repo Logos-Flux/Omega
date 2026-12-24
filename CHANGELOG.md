@@ -5,6 +5,17 @@ All notable changes to Omega are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Docker Compose passes the Cloudflare Access settings through.**
+  `deploy/docker-compose.yml` now forwards `CF_ACCESS_TEAM_DOMAIN` and
+  `CF_ACCESS_AUD` to both `chat-api` and `controller`. Set both in
+  `deploy/.env` to turn on Cloudflare Access mode. Both default to empty,
+  which the verifier treats as unset, so the default single-user mode is
+  unchanged.
+
 ## [0.7.1] - 2026-12-23
 
 Dependency and security-maintenance release. No new features, no changes

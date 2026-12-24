@@ -71,7 +71,7 @@ Working on Omega locally:
 
 ```bash
 bun install                    # install all workspace deps
-bun test                       # run the full test suite (431 tests across 47 files)
+bun test                       # run the full test suite (437 tests across 47 files)
 bun --cwd apps/chat-api tsc --noEmit   # per-app typecheck (substitute any app)
 ```
 
@@ -130,9 +130,10 @@ same threads and agent. Common ways to restrict access:
 **Cloudflare Access mode** verifies the Access JWT on each request and gives
 each verified user their own `chat.users` row. Requests without a valid token
 get a 401. Set both variables: with only one, requests fail with an error
-rather than falling back to single-user mode. The bundled `docker-compose.yml`
-does not pass these variables through, so add them to the `environment` of the
-`chat-api` and `controller` services.
+rather than falling back to single-user mode. With the bundled
+`docker-compose.yml`, set both in `deploy/.env`; Compose passes them to the
+`chat-api` and `controller` services. Leaving both unset keeps single-user
+mode.
 
 To use a different identity provider for multiple users, replace the verifier in
 `apps/chat-api/src/middleware/session.ts` and

@@ -68,6 +68,11 @@ services:
     environment:
       DATABASE_URL: postgresql://omega:omega@postgres:5432/omega
       DEFAULT_USER_EMAIL: local@localhost
+      # Optional Cloudflare Access (multi-user) mode. Set BOTH in deploy/.env,
+      # or leave both empty for the default single-user mode. Use the same
+      # values for chat-api and controller.
+      CF_ACCESS_TEAM_DOMAIN: ${CF_ACCESS_TEAM_DOMAIN:-}
+      CF_ACCESS_AUD: ${CF_ACCESS_AUD:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
       PERPLEXITY_API_KEY: ${PERPLEXITY_API_KEY:-}
@@ -99,6 +104,9 @@ services:
     environment:
       DATABASE_URL: postgresql://omega:omega@postgres:5432/omega
       DEFAULT_USER_EMAIL: local@localhost
+      # Optional Cloudflare Access mode; see chat-api above.
+      CF_ACCESS_TEAM_DOMAIN: ${CF_ACCESS_TEAM_DOMAIN:-}
+      CF_ACCESS_AUD: ${CF_ACCESS_AUD:-}
       COMPUTE_PROVIDER: docker
       HARNESS_IMAGE: omega-pi-harness:local
       DOCKER_SOCKET: /var/run/docker.sock

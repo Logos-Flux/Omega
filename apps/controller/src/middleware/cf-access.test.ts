@@ -71,6 +71,26 @@ describe('readCfAccessConfig', () => {
     expect(readCfAccessConfig()).toBeNull()
   })
 
+  // docker-compose.yml passes `${CF_ACCESS_TEAM_DOMAIN:-}`, so an operator
+  // who sets neither variable hands the service two empty strings.
+  test('returns null when both are empty strings', () => {
+    process.env.CF_ACCESS_TEAM_DOMAIN = ''
+    process.env.CF_ACCESS_AUD = ''
+    expect(readCfAccessConfig()).toBeNull()
+  })
+
+  test('returns null when both are whitespace only', () => {
+    process.env.CF_ACCESS_TEAM_DOMAIN = '  '
+    process.env.CF_ACCESS_AUD = '  '
+    expect(readCfAccessConfig()).toBeNull()
+  })
+
+  test('throws when one is set and the other is an empty string', () => {
+    process.env.CF_ACCESS_TEAM_DOMAIN = 'acme'
+    process.env.CF_ACCESS_AUD = ''
+    expect(() => readCfAccessConfig()).toThrow(/must both be set/)
+  })
+
   test('throws when only team domain set', () => {
     process.env.CF_ACCESS_TEAM_DOMAIN = 'acme'
     expect(() => readCfAccessConfig()).toThrow(/must both be set/)
