@@ -12,8 +12,8 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.13",
-    "hono": "^5.0.3",
+    "@hono/node-server": "^2.2.0",
+    "hono": "^5.0.5",
     "pg": "^8.23.1"
   },
   "devDependencies": {
