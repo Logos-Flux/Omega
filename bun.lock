@@ -35,7 +35,7 @@
         "@assistant-ui/react-markdown": "^0.14.26",
         "@fontsource/inter": "^5.2.8",
         "@fontsource/jetbrains-mono": "^5.2.8",
-        "@fontsource/playfair-display": "^5.2.8",
+        "@fontsource/playfair-display": "^5.3.1",
         "@fontsource/space-grotesk": "^5.3.1",
         "@omega-inc/app-shell": "workspace:*",
         "ai": "^7.1.4",
@@ -187,7 +187,7 @@
 
     "@fontsource/jetbrains-mono": ["@fontsource/jetbrains-mono@5.3.0", "", {}, "sha512-fqDfB5I9f1p1TV486aUgB9t8zP84P0O1FtQR5Ol9vjwPy+S+EIGlVYm1cvj2W5shcZMTg2nZFdVMoH5wFu8a1A=="],
 
-    "@fontsource/playfair-display": ["@fontsource/playfair-display@5.3.0", "", {}, "sha512-uJSABalvdWc10fEPppQjQocamT21LEyRfzzWfRfqbkPz+sRv+kKpYDKyluBUskvJREkJTos9epj1WjQROGu99Q=="],
+    "@fontsource/playfair-display": ["@fontsource/playfair-display@5.3.1", "", {}, "sha512-PiMKXAJBm2zIICOFnOMVF/RR4i3ebwyrS/YSMq6w1qLEkQchKAJjHuDG73ikB0VPQ5yZk/h2K6tUxX+oFrubiQ=="],
 
     "@fontsource/space-grotesk": ["@fontsource/space-grotesk@5.3.1", "", {}, "sha512-z5zh+8Ik923J2wJy51NxiDVcGEV5PAkYCXKJ4PMle6m6A6p4nIYKdTcN+MWxxRvsQG25/8Cg3FzY7gn0V9Xsnw=="],
 

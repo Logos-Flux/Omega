@@ -16,7 +16,7 @@
     "@assistant-ui/react-markdown": "^0.14.26",
     "@fontsource/inter": "^5.2.8",
     "@fontsource/jetbrains-mono": "^5.2.8",
-    "@fontsource/playfair-display": "^5.2.8",
+    "@fontsource/playfair-display": "^5.3.1",
     "@fontsource/space-grotesk": "^5.3.1",
     "@omega-inc/app-shell": "workspace:*",
     "ai": "^7.1.4",
