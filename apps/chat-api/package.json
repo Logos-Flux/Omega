@@ -12,12 +12,12 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^4.0.119",
-    "@ai-sdk/deepseek": "^3.0.97",
-    "@ai-sdk/google": "^4.0.138",
-    "@ai-sdk/perplexity": "^5.0.46",
+    "@ai-sdk/anthropic": "^4.0.128",
+    "@ai-sdk/deepseek": "^3.0.105",
+    "@ai-sdk/google": "^4.0.149",
+    "@ai-sdk/perplexity": "^5.0.55",
     "@hono/node-server": "^2.1.13",
-    "ai": "^7.1.4",
+    "ai": "^7.1.20",
     "hono": "^5.0.3",
     "jose": "^6.2.18",
     "pg": "^8.23.1",
