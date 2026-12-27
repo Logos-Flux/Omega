@@ -13,9 +13,9 @@
         "@ai-sdk/deepseek": "^3.0.97",
         "@ai-sdk/google": "^4.0.138",
         "@ai-sdk/perplexity": "^5.0.46",
-        "@hono/node-server": "^2.1.13",
+        "@hono/node-server": "^2.2.0",
         "ai": "^7.1.4",
-        "hono": "^5.0.3",
+        "hono": "^5.0.5",
         "jose": "^6.2.18",
         "pg": "^8.23.1",
         "zod": "^4.6.7",
@@ -62,9 +62,9 @@
       "name": "controller",
       "version": "0.1.0",
       "dependencies": {
-        "@hono/node-server": "^2.1.13",
+        "@hono/node-server": "^2.2.0",
         "aws4fetch": "^1.0.20",
-        "hono": "^5.0.3",
+        "hono": "^5.0.5",
         "jose": "^6.2.18",
         "pg": "^8.23.1",
       },
@@ -95,8 +95,8 @@
       "name": "rag-api",
       "version": "0.1.0",
       "dependencies": {
-        "@hono/node-server": "^2.1.13",
-        "hono": "^5.0.3",
+        "@hono/node-server": "^2.2.0",
+        "hono": "^5.0.5",
         "pg": "^8.23.1",
       },
       "devDependencies": {
@@ -191,7 +191,7 @@
 
     "@fontsource/space-grotesk": ["@fontsource/space-grotesk@5.3.1", "", {}, "sha512-z5zh+8Ik923J2wJy51NxiDVcGEV5PAkYCXKJ4PMle6m6A6p4nIYKdTcN+MWxxRvsQG25/8Cg3FzY7gn0V9Xsnw=="],
 
-    "@hono/node-server": ["@hono/node-server@2.1.13", "", { "peerDependencies": { "hono": "^4 || ^5.0.0-0" } }, "sha512-/GunSCimhJKMmv3jREzs5qk1DlWxjETtyxlqsQBSEsG7LUUeVpD2VEwrDsCqU4jdedRodnhJpOHW/64iugnQiw=="],
+    "@hono/node-server": ["@hono/node-server@2.2.0", "", { "peerDependencies": { "hono": "^4 || ^5.0.0-0" } }, "sha512-eRiJ2DMgLE5RPSUmU/MApJpXf5TqK3RnGdqXldPExzX/90FdXN4o92r4TDSXowMSEJ6HSNJB6XfBiuiGsqdP4g=="],
 
     "@jridgewell/gen-mapping": ["@jridgewell/gen-mapping@0.3.13", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.0", "@jridgewell/trace-mapping": "^0.3.24" } }, "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA=="],
 
@@ -603,7 +603,7 @@
 
     "hast-util-whitespace": ["hast-util-whitespace@3.0.0", "", { "dependencies": { "@types/hast": "^3.0.0" } }, "sha512-88JUN06ipLwsnv+dVn+OIYOvAuvBMy/Qoi6O7mQHxdPXpjy+Cd6xRkWwux7DKO+4sYILtLBRIKgsdpS2gQc7qw=="],
 
-    "hono": ["hono@5.0.3", "", {}, "sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw=="],
+    "hono": ["hono@5.0.5", "", {}, "sha512-mvf36xYOsOlniL5LK7y1wyFKoF3YjoMDn82/IXNgTsYy9XXkpgr3/sfasrgo+ezNMwFjdS9uTOIjiHvtSztumw=="],
 
     "html-url-attributes": ["html-url-attributes@3.0.1", "", {}, "sha512-ol6UPyBWqsrO6EJySPz2O7ZSr856WDrEzM5zMqp+FJJLGMW35cLYmmZnl0vztAZxRUoNZJFTCohfjuIJ8I4QBQ=="],
 
